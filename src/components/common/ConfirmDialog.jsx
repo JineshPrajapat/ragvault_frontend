@@ -1,4 +1,3 @@
-// components/common/ConfirmDialog.jsx — Reusable confirmation modal
 import {
   Dialog, DialogTitle, DialogContent, DialogActions,
   Button, Typography, Box, alpha,

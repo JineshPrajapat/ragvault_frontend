@@ -5,7 +5,6 @@ const REFRESH_EXPIRES = 'refresh_token_expires_at';
 
 export const tokenService = {
   setTokens(data) {
-    console.log("token data", data)
     localStorage.setItem(ACCESS_TOKEN, data.access_token);
     localStorage.setItem(REFRESH_TOKEN, data.refresh_token);
     localStorage.setItem(ACCESS_EXPIRES, data.access_token_expires_at);

@@ -1,10 +1,9 @@
-// features/auth/authApi.js — Login / Register RTK Query endpoints
 import { apiSlice } from '../../services/apiSlice';
 import { setCredentials, setAuthError, setAuthLoading, logout, setUser } from './authSlice';
 
 export const authApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
-    // POST /auth/login
+
     login: builder.mutation({
       queryFn: async ({ email, password }, { dispatch }, _extraOptions, baseQuery) => {
         dispatch(setAuthLoading(true));
@@ -19,13 +18,12 @@ export const authApi = apiSlice.injectEndpoints({
           dispatch(setAuthLoading(false));
           return { error: result.error };
         }
-        console.log("login result:", result)
         dispatch(setCredentials(result.data));
         dispatch(setAuthLoading(false));
         return { data: result.data };
       },
     }),
-    // POST /auth/register
+
     register: builder.mutation({
       queryFn: async ({ email, password, name }, { dispatch }, _extraOptions, baseQuery) => {
         dispatch(setAuthLoading(true));
@@ -45,7 +43,6 @@ export const authApi = apiSlice.injectEndpoints({
         return { data: result.data };
       },
     }),
-    // POST /auth/logout
     logoutUser: builder.mutation({
       queryFn: async (_arg, { dispatch }, _extraOptions, baseQuery) => {
         await baseQuery({ url: '/auth/logout', method: 'POST' });

@@ -1,8 +1,5 @@
-// features/auth/authSlice.js — Auth state + login/logout logic
 import { createSlice } from '@reduxjs/toolkit';
 import { tokenService } from './token.service';
-
-const USER_KEY = 'ragvault_user';
 
 const initialState = {
     isAuthenticated: !!tokenService.getAccessToken(),
@@ -15,18 +12,15 @@ const authSlice = createSlice({
     name: 'auth',
     initialState,
     reducers: {
-        // Set credentials after successful login
         setCredentials(state, action) {
             state.isAuthenticated = true;
             state.error = null;
             tokenService.setTokens(action.payload);
         },
-
         setUser(state, action){
             state.user = action.payload
             state.isAuthenticated = true;
         },
-        // Clear credentials on logout
         logout(state) {
             state.user = null;
             state.error = null;
@@ -48,7 +42,6 @@ const authSlice = createSlice({
 
 export const { setCredentials, logout, setAuthError, clearAuthError, setAuthLoading, setUser } = authSlice.actions;
 
-// Selectors
 export const selectCurrentUser = (state) => state.auth.user;
 export const selectCurrentAccessToken = (state) => state.auth.isAuthenticated ? tokenService.getAccessToken() : null;
 export const selectIsAuthenticated = (state) => !!state.auth.isAuthenticated;

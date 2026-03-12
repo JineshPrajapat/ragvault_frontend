@@ -1,4 +1,4 @@
-// features/ui/uiSlice.js — Global UI state (sidebar, notifications, modals)
+// Global UI state (sidebar, notifications, modals)
 import { createSlice } from '@reduxjs/toolkit';
 
 const uiSlice = createSlice({

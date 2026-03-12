@@ -1,4 +1,3 @@
-// components/common/LoadingSpinner.jsx — Animated branded loader
 import { Box, keyframes } from '@mui/material';
 import { COLORS } from '../../theme';
 

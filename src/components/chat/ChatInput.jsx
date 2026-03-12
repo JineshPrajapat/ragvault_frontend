@@ -1,4 +1,3 @@
-// components/chat/ChatInput.jsx — Message input with send button
 import { useState, useRef, useCallback } from 'react';
 import {
   Box, TextField, IconButton, Tooltip, Typography,
@@ -54,7 +53,7 @@ const ChatInput = ({ onSend, isSending, disabled }) => {
         sx={{
           display: 'flex',
           gap: 1.5,
-          alignItems: 'flex-end',
+          alignItems: 'center',
           maxWidth: 860,
           mx: 'auto',
         }}

@@ -1,9 +1,3 @@
-// components/documents/PdfViewer.jsx — In-app PDF viewer modal
-//
-// Renders the PDF using an <iframe> with the backend's file serving URL.
-// Opened from DocumentList when the user clicks "View PDF" on an indexed doc.
-// Falls back to a direct download link if the browser can't render the PDF.
-
 import { useDispatch, useSelector } from 'react-redux';
 import {
     Dialog, DialogTitle, DialogContent, Box, Typography,
@@ -36,10 +30,7 @@ const PdfViewer = () => {
         ? `${PDF_VIEWER_URL}/${fileName}`
         : null;
 
-    // Token for auth header — PDFs may need the auth token.
-    // We pass it as a query param as iframe src doesn't support custom headers.
-    const token = localStorage.getItem('ragvault_token');
-    const srcUrl = pdfUrl ? `${pdfUrl}?token=${token}` : null;
+    const srcUrl = pdfUrl ? `${pdfUrl}` : null;
 
     const handleClose = () => {
         dispatch(closeDocViewer());
@@ -193,7 +184,7 @@ const PdfViewer = () => {
                     </Box>
                 ) : (
                     <iframe
-                        key={srcUrl}   // remount when doc changes
+                        key={srcUrl}
                         src={srcUrl || ''}
                         title={viewerDoc?.file_name || 'PDF Document'}
                         onLoad={handleLoad}
@@ -214,3 +205,20 @@ const PdfViewer = () => {
 };
 
 export default PdfViewer;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Renders the PDF using an <iframe> with the backend's file serving URL.
+// Opened from DocumentList when the user clicks "View PDF" on an indexed doc.
+// Falls back to a direct download link if the browser can't render the PDF.

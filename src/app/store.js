@@ -1,4 +1,3 @@
-// app/store.js — Central Redux store with RTK
 import { configureStore } from '@reduxjs/toolkit';
 import { apiSlice } from '../services/apiSlice';
 import authReducer from '../features/auth/authSlice';

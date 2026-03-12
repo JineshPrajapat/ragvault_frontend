@@ -1,5 +1,3 @@
-// hooks/index.js — Reusable custom hooks
-
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { addNotification } from '../features/ui/uiSlice';
@@ -16,102 +14,104 @@ export const useNotify = () => {
   );
 };
 
-// ──────────────────────────────────────────────
-// useAutoScroll — Auto-scroll container to bottom
-// when messages update, stop if user scrolls up
-// ──────────────────────────────────────────────
-export const useAutoScroll = (deps = []) => {
-  const ref = useRef(null);
-  const isAtBottomRef = useRef(true);
 
-  const checkAtBottom = useCallback(() => {
-    const el = ref.current;
-    if (!el) return;
-    isAtBottomRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 60;
-  }, []);
 
-  const scrollToBottom = useCallback((behavior = 'smooth') => {
-    const el = ref.current;
-    if (el) el.scrollTo({ top: el.scrollHeight, behavior });
-  }, []);
+// // ──────────────────────────────────────────────
+// // useAutoScroll — Auto-scroll container to bottom
+// // when messages update, stop if user scrolls up
+// // ──────────────────────────────────────────────
+// export const useAutoScroll = (deps = []) => {
+//   const ref = useRef(null);
+//   const isAtBottomRef = useRef(true);
 
-  useEffect(() => {
-    if (isAtBottomRef.current) scrollToBottom();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, deps);
+//   const checkAtBottom = useCallback(() => {
+//     const el = ref.current;
+//     if (!el) return;
+//     isAtBottomRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 60;
+//   }, []);
 
-  return { ref, checkAtBottom, scrollToBottom };
-};
+//   const scrollToBottom = useCallback((behavior = 'smooth') => {
+//     const el = ref.current;
+//     if (el) el.scrollTo({ top: el.scrollHeight, behavior });
+//   }, []);
 
-// ──────────────────────────────────────────────
-// useInfiniteScroll — Trigger loadMore when scrolled to top
-// ──────────────────────────────────────────────
-export const useInfiniteScroll = ({ hasMore, isLoading, onLoadMore, threshold = 80 }) => {
-  const containerRef = useRef(null);
-  const prevScrollHeight = useRef(0);
+//   useEffect(() => {
+//     if (isAtBottomRef.current) scrollToBottom();
+//     // eslint-disable-next-line react-hooks/exhaustive-deps
+//   }, deps);
 
-  const handleScroll = useCallback(() => {
-    const el = containerRef.current;
-    if (!el || isLoading || !hasMore) return;
-    if (el.scrollTop <= threshold) {
-      prevScrollHeight.current = el.scrollHeight;
-      onLoadMore();
-    }
-  }, [hasMore, isLoading, onLoadMore, threshold]);
+//   return { ref, checkAtBottom, scrollToBottom };
+// };
 
-  // After loading, preserve scroll position
-  const preserveScrollPosition = useCallback(() => {
-    const el = containerRef.current;
-    if (el && prevScrollHeight.current) {
-      el.scrollTop = el.scrollHeight - prevScrollHeight.current;
-    }
-  }, []);
+// // ──────────────────────────────────────────────
+// // useInfiniteScroll — Trigger loadMore when scrolled to top
+// // ──────────────────────────────────────────────
+// export const useInfiniteScroll = ({ hasMore, isLoading, onLoadMore, threshold = 80 }) => {
+//   const containerRef = useRef(null);
+//   const prevScrollHeight = useRef(0);
 
-  return { containerRef, handleScroll, preserveScrollPosition };
-};
+//   const handleScroll = useCallback(() => {
+//     const el = containerRef.current;
+//     if (!el || isLoading || !hasMore) return;
+//     if (el.scrollTop <= threshold) {
+//       prevScrollHeight.current = el.scrollHeight;
+//       onLoadMore();
+//     }
+//   }, [hasMore, isLoading, onLoadMore, threshold]);
 
-// ──────────────────────────────────────────────
-// useDebounce — Debounce a value
-// ──────────────────────────────────────────────
-export const useDebounce = (value, delay = 300) => {
-  const [debouncedValue, setDebouncedValue] = useState(value);
-  useEffect(() => {
-    const handler = setTimeout(() => setDebouncedValue(value), delay);
-    return () => clearTimeout(handler);
-  }, [value, delay]);
-  return debouncedValue;
-};
+//   // After loading, preserve scroll position
+//   const preserveScrollPosition = useCallback(() => {
+//     const el = containerRef.current;
+//     if (el && prevScrollHeight.current) {
+//       el.scrollTop = el.scrollHeight - prevScrollHeight.current;
+//     }
+//   }, []);
 
-// ──────────────────────────────────────────────
-// useLocalStorage — Persist state in localStorage
-// ──────────────────────────────────────────────
-export const useLocalStorage = (key, initialValue) => {
-  const [storedValue, setStoredValue] = useState(() => {
-    try {
-      const item = localStorage.getItem(key);
-      return item ? JSON.parse(item) : initialValue;
-    } catch { return initialValue; }
-  });
+//   return { containerRef, handleScroll, preserveScrollPosition };
+// };
 
-  const setValue = useCallback((value) => {
-    try {
-      setStoredValue(value);
-      localStorage.setItem(key, JSON.stringify(value));
-    } catch (e) { console.error(e); }
-  }, [key]);
+// // ──────────────────────────────────────────────
+// // useDebounce — Debounce a value
+// // ──────────────────────────────────────────────
+// export const useDebounce = (value, delay = 300) => {
+//   const [debouncedValue, setDebouncedValue] = useState(value);
+//   useEffect(() => {
+//     const handler = setTimeout(() => setDebouncedValue(value), delay);
+//     return () => clearTimeout(handler);
+//   }, [value, delay]);
+//   return debouncedValue;
+// };
 
-  return [storedValue, setValue];
-};
+// // ──────────────────────────────────────────────
+// // useLocalStorage — Persist state in localStorage
+// // ──────────────────────────────────────────────
+// export const useLocalStorage = (key, initialValue) => {
+//   const [storedValue, setStoredValue] = useState(() => {
+//     try {
+//       const item = localStorage.getItem(key);
+//       return item ? JSON.parse(item) : initialValue;
+//     } catch { return initialValue; }
+//   });
 
-// ──────────────────────────────────────────────
-// useClickOutside — Detect clicks outside an element
-// ──────────────────────────────────────────────
-export const useClickOutside = (callback) => {
-  const ref = useRef(null);
-  useEffect(() => {
-    const handler = (e) => { if (ref.current && !ref.current.contains(e.target)) callback(e); };
-    document.addEventListener('mousedown', handler);
-    return () => document.removeEventListener('mousedown', handler);
-  }, [callback]);
-  return ref;
-};
+//   const setValue = useCallback((value) => {
+//     try {
+//       setStoredValue(value);
+//       localStorage.setItem(key, JSON.stringify(value));
+//     } catch (e) { console.error(e); }
+//   }, [key]);
+
+//   return [storedValue, setValue];
+// };
+
+// // ──────────────────────────────────────────────
+// // useClickOutside — Detect clicks outside an element
+// // ──────────────────────────────────────────────
+// export const useClickOutside = (callback) => {
+//   const ref = useRef(null);
+//   useEffect(() => {
+//     const handler = (e) => { if (ref.current && !ref.current.contains(e.target)) callback(e); };
+//     document.addEventListener('mousedown', handler);
+//     return () => document.removeEventListener('mousedown', handler);
+//   }, [callback]);
+//   return ref;
+// };

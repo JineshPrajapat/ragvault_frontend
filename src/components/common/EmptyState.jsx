@@ -1,4 +1,3 @@
-// components/common/EmptyState.jsx — Reusable empty/placeholder state
 import { Box, Typography, Button, alpha } from '@mui/material';
 import { COLORS } from '../../theme';
 

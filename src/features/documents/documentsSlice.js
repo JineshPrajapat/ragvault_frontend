@@ -1,4 +1,3 @@
-// features/documents/documentsSlice.js — Document panel & viewer UI state
 import { createSlice } from '@reduxjs/toolkit';
 
 // processing_status values from backend:
@@ -17,12 +16,8 @@ export const PROCESSING_STATUS = {
 const documentsSlice = createSlice({
   name: 'documents',
   initialState: {
-    // Which panel tab is open per session: 'chat' | 'documents'
     activePanel: {},           // { [sessionId]: 'chat' | 'documents' }
-
-    // Document currently open in the in-app PDF viewer
-    viewerDoc: null,           // { cd_id, file_name, sessionId } | null
-
+    viewerDoc: null,
     // Track sessions that have any docs in non-indexed state
     // (used to decide if polling is needed)
     pollingSessionIds: [],
@@ -34,7 +29,7 @@ const documentsSlice = createSlice({
     },
 
     openDocViewer(state, action) {
-      state.viewerDoc = action.payload; // { cd_id, file_name, file_path, sessionId }
+      state.viewerDoc = action.payload; 
     },
 
     closeDocViewer(state) {

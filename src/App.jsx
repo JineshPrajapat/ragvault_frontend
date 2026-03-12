@@ -1,4 +1,3 @@
-// App.jsx — Root component: routing + theme + store providers
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 
 import LoginPage from './pages/LoginPage';
@@ -7,6 +6,7 @@ import ProtectedLayout from './components/auth/layouts/ProtectedLayout';
 import PublicLayout from './components/auth/layouts/PublicLayout';
 import AuthInitializer from './components/auth/AuthInitializer';
 import SessionChatView from './pages/SessionChatView';
+import HomePage from './pages/Homepage';
 
 const App = () => {
   return (
@@ -14,8 +14,8 @@ const App = () => {
       <AuthInitializer>
         <Routes>
 
-          {/* Public Routes */}
           <Route element={<PublicLayout />}>
+            <Route path="/" element={<HomePage />} />
             <Route path="/login" element={<LoginPage />} />
           </Route>
 

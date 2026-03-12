@@ -1,12 +1,11 @@
-// features/sessions/sessionsSlice.js — Session list state
 import { createSlice } from '@reduxjs/toolkit';
 
 const sessionsSlice = createSlice({
   name: 'sessions',
   initialState: {
     activeSessionId: null,
-    renamingSessionId: null,   // Track which session is being renamed inline
-    deletingSessionId: null,   // Track which session has confirm modal open
+    renamingSessionId: null,
+    deletingSessionId: null,
   },
   reducers: {
     setActiveSession(state, action) {

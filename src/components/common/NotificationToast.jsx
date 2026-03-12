@@ -1,10 +1,8 @@
-// components/common/NotificationToast.jsx — Global toast notifications
 import { useEffect } from 'react';
 import { Snackbar, Alert, Stack } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { selectNotifications, removeNotification } from '../../features/ui/uiSlice';
 
-// Renders all queued notifications as stacked toasts
 const NotificationToast = () => {
   const dispatch = useDispatch();
   const notifications = useSelector(selectNotifications);

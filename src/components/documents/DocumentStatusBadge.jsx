@@ -1,4 +1,3 @@
-// components/documents/DocumentStatusBadge.jsx
 // Renders a styled chip for each processing_status value.
 // Status flow: uploaded → processing → indexed | failed
 //

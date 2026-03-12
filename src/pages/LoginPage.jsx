@@ -1,4 +1,3 @@
-// pages/LoginPage.jsx — Authentication page with login/register tabs
 import { useState } from 'react';
 import {
   Box, Typography, TextField, Button, Tab, Tabs,
@@ -20,7 +19,11 @@ const LoginPage = () => {
 
   const [tab, setTab] = useState(0); // 0 = login, 1 = register
   const [showPass, setShowPass] = useState(false);
-  const [form, setForm] = useState({ email: '', password: '', name: '' });
+  const [form, setForm] = useState({
+    email: '',
+    password: '',
+    name: ''
+  });
 
   const [login] = useLoginMutation();
   const [register] = useRegisterMutation();
@@ -32,10 +35,16 @@ const LoginPage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (tab === 0) {
-      await login({ email: form.email, password: form.password });
-    } else {
-      await register({ email: form.email, password: form.password, name: form.name });
+    try {
+      if (tab === 0) {
+        await login({ email: form.email, password: form.password }).unwrap();
+      } else {
+        await register({ email: form.email, password: form.password, name: form.name }).unwrap();
+        setTab(0);
+        setForm({ email: "", password: "", name: "" });
+      }
+    } catch (err) {
+      console.error("Auth error:", err);
     }
   };
 
@@ -114,7 +123,6 @@ const LoginPage = () => {
             </Box>
           </Box>
 
-          {/* Tabs */}
           <Tabs
             value={tab}
             onChange={(_, v) => { setTab(v); dispatch(clearAuthError()); }}
@@ -130,14 +138,13 @@ const LoginPage = () => {
             <Tab label="Create Account" />
           </Tabs>
 
-          {/* Error alert */}
           {authError && (
             <Alert severity="error" sx={{ mb: 2.5, borderRadius: 2, fontSize: '0.82rem' }} onClose={() => dispatch(clearAuthError())}>
               {authError}
             </Alert>
           )}
 
-          {/* Fields */}
+          {/* INput Fields */}
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
             {tab === 1 && (
               <TextField
@@ -192,7 +199,6 @@ const LoginPage = () => {
             </Button>
           </Box>
 
-          {/* Demo note */}
           <Typography variant="caption" sx={{ display: 'block', textAlign: 'center', color: COLORS.dimText, mt: 2.5, lineHeight: 1.5 }}>
             Your conversations are private and isolated per session.
             <br />

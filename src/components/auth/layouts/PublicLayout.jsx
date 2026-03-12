@@ -1,5 +1,3 @@
-// components/layouts/PublicLayout.jsx
-
 import { useSelector } from 'react-redux';
 import { Navigate, Outlet } from 'react-router-dom';
 import { selectIsAuthenticated } from '../../../features/auth/authSlice';
