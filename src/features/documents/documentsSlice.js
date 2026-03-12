@@ -7,16 +7,16 @@ import { createSlice } from '@reduxjs/toolkit';
 //   failed     → embedding failed
 
 export const PROCESSING_STATUS = {
-  UPLOADED:   'uploaded',
+  UPLOADED: 'uploaded',
   PROCESSING: 'processing',
-  INDEXED:    'indexed',
-  FAILED:     'failed',
+  INDEXED: 'indexed',
+  FAILED: 'failed',
 };
 
 const documentsSlice = createSlice({
   name: 'documents',
   initialState: {
-    activePanel: {},           // { [sessionId]: 'chat' | 'documents' }
+    activePanel: {}, // { [sessionId]: 'chat' | 'documents' }
     viewerDoc: null,
     // Track sessions that have any docs in non-indexed state
     // (used to decide if polling is needed)
@@ -29,7 +29,7 @@ const documentsSlice = createSlice({
     },
 
     openDocViewer(state, action) {
-      state.viewerDoc = action.payload; 
+      state.viewerDoc = action.payload;
     },
 
     closeDocViewer(state) {
@@ -48,14 +48,17 @@ const documentsSlice = createSlice({
 });
 
 export const {
-  setActivePanel, openDocViewer, closeDocViewer,
-  addPollingSession, removePollingSession,
+  setActivePanel,
+  openDocViewer,
+  closeDocViewer,
+  addPollingSession,
+  removePollingSession,
 } = documentsSlice.actions;
 
-export const selectActivePanel   = (sessionId) => (state) =>
+export const selectActivePanel = (sessionId) => (state) =>
   state.documents.activePanel[sessionId] || 'chat';
-export const selectViewerDoc     = (state) => state.documents.viewerDoc;
-export const selectIsPolling     = (sessionId) => (state) =>
+export const selectViewerDoc = (state) => state.documents.viewerDoc;
+export const selectIsPolling = (sessionId) => (state) =>
   state.documents.pollingSessionIds.includes(sessionId);
 
 export default documentsSlice.reducer;

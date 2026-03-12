@@ -1,7 +1,16 @@
 import { useState } from 'react';
 import {
-  Box, Typography, TextField, Button, Tab, Tabs,
-  Alert, CircularProgress, alpha, InputAdornment, IconButton,
+  Box,
+  Typography,
+  TextField,
+  Button,
+  Tab,
+  Tabs,
+  Alert,
+  CircularProgress,
+  alpha,
+  InputAdornment,
+  IconButton,
 } from '@mui/material';
 import VisibilityRoundedIcon from '@mui/icons-material/VisibilityRounded';
 import VisibilityOffRoundedIcon from '@mui/icons-material/VisibilityOffRounded';
@@ -22,7 +31,7 @@ const LoginPage = () => {
   const [form, setForm] = useState({
     email: '',
     password: '',
-    name: ''
+    name: '',
   });
 
   const [login] = useLoginMutation();
@@ -41,10 +50,10 @@ const LoginPage = () => {
       } else {
         await register({ email: form.email, password: form.password, name: form.name }).unwrap();
         setTab(0);
-        setForm({ email: "", password: "", name: "" });
+        setForm({ email: '', password: '', name: '' });
       }
     } catch (err) {
-      console.error("Auth error:", err);
+      console.error('Auth error:', err);
     }
   };
 
@@ -62,10 +71,12 @@ const LoginPage = () => {
         '&::before': {
           content: '""',
           position: 'absolute',
-          width: 600, height: 600,
+          width: 600,
+          height: 600,
           borderRadius: '50%',
           background: `radial-gradient(circle, ${alpha(COLORS.amber, 0.06)} 0%, transparent 70%)`,
-          top: '50%', left: '50%',
+          top: '50%',
+          left: '50%',
           transform: 'translate(-50%, -50%)',
           pointerEvents: 'none',
         },
@@ -74,7 +85,8 @@ const LoginPage = () => {
       {/* Decorative grid */}
       <Box
         sx={{
-          position: 'absolute', inset: 0,
+          position: 'absolute',
+          inset: 0,
           backgroundImage: `linear-gradient(${alpha(COLORS.borderLine, 0.4)} 1px, transparent 1px), linear-gradient(90deg, ${alpha(COLORS.borderLine, 0.4)} 1px, transparent 1px)`,
           backgroundSize: '40px 40px',
           mask: 'radial-gradient(ellipse at center, black 20%, transparent 80%)',
@@ -98,26 +110,48 @@ const LoginPage = () => {
         }}
       >
         {/* Top accent bar */}
-        <Box sx={{ height: 3, background: `linear-gradient(90deg, ${COLORS.amber}, ${COLORS.teal})` }} />
+        <Box
+          sx={{ height: 3, background: `linear-gradient(90deg, ${COLORS.amber}, ${COLORS.teal})` }}
+        />
 
         <Box sx={{ px: 4, pt: 4, pb: 4 }}>
           {/* Brand */}
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 4 }}>
             <Box
               sx={{
-                width: 40, height: 40, borderRadius: 2.5,
+                width: 40,
+                height: 40,
+                borderRadius: 2.5,
                 background: `linear-gradient(135deg, ${COLORS.amber}, ${COLORS.amberGlow})`,
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
                 boxShadow: `0 4px 20px ${alpha(COLORS.amber, 0.4)}`,
               }}
             >
               <AutoAwesomeRoundedIcon sx={{ fontSize: 22, color: '#000' }} />
             </Box>
             <Box>
-              <Typography variant="h5" sx={{ fontFamily: '"Syne", sans-serif', fontWeight: 800, lineHeight: 1, color: COLORS.brightText }}>
+              <Typography
+                variant="h5"
+                sx={{
+                  fontFamily: '"Syne", sans-serif',
+                  fontWeight: 800,
+                  lineHeight: 1,
+                  color: COLORS.brightText,
+                }}
+              >
                 RAGVault
               </Typography>
-              <Typography variant="caption" sx={{ color: COLORS.dimText, fontFamily: '"DM Mono", monospace', letterSpacing: '0.1em', fontSize: '0.65rem' }}>
+              <Typography
+                variant="caption"
+                sx={{
+                  color: COLORS.dimText,
+                  fontFamily: '"DM Mono", monospace',
+                  letterSpacing: '0.1em',
+                  fontSize: '0.65rem',
+                }}
+              >
                 AI KNOWLEDGE ENGINE
               </Typography>
             </Box>
@@ -125,11 +159,20 @@ const LoginPage = () => {
 
           <Tabs
             value={tab}
-            onChange={(_, v) => { setTab(v); dispatch(clearAuthError()); }}
+            onChange={(_, v) => {
+              setTab(v);
+              dispatch(clearAuthError());
+            }}
             sx={{
               mb: 3,
               '& .MuiTabs-root': { minHeight: 36 },
-              '& .MuiTab-root': { textTransform: 'none', fontWeight: 500, fontSize: '0.85rem', minHeight: 36, color: COLORS.mutedText },
+              '& .MuiTab-root': {
+                textTransform: 'none',
+                fontWeight: 500,
+                fontSize: '0.85rem',
+                minHeight: 36,
+                color: COLORS.mutedText,
+              },
               '& .Mui-selected': { color: `${COLORS.amber} !important` },
               '& .MuiTabs-indicator': { background: COLORS.amber, height: 2, borderRadius: 2 },
             }}
@@ -139,7 +182,11 @@ const LoginPage = () => {
           </Tabs>
 
           {authError && (
-            <Alert severity="error" sx={{ mb: 2.5, borderRadius: 2, fontSize: '0.82rem' }} onClose={() => dispatch(clearAuthError())}>
+            <Alert
+              severity="error"
+              sx={{ mb: 2.5, borderRadius: 2, fontSize: '0.82rem' }}
+              onClose={() => dispatch(clearAuthError())}
+            >
               {authError}
             </Alert>
           )}
@@ -180,7 +227,11 @@ const LoginPage = () => {
                 endAdornment: (
                   <InputAdornment position="end">
                     <IconButton size="small" onClick={() => setShowPass((p) => !p)} edge="end">
-                      {showPass ? <VisibilityOffRoundedIcon sx={{ fontSize: 18 }} /> : <VisibilityRoundedIcon sx={{ fontSize: 18 }} />}
+                      {showPass ? (
+                        <VisibilityOffRoundedIcon sx={{ fontSize: 18 }} />
+                      ) : (
+                        <VisibilityRoundedIcon sx={{ fontSize: 18 }} />
+                      )}
                     </IconButton>
                   </InputAdornment>
                 ),
@@ -192,14 +243,35 @@ const LoginPage = () => {
               variant="contained"
               fullWidth
               disabled={isLoading}
-              startIcon={isLoading ? <CircularProgress size={16} sx={{ color: '#000' }} /> : <LockOutlinedIcon sx={{ fontSize: 18 }} />}
+              startIcon={
+                isLoading ? (
+                  <CircularProgress size={16} sx={{ color: '#000' }} />
+                ) : (
+                  <LockOutlinedIcon sx={{ fontSize: 18 }} />
+                )
+              }
               sx={{ mt: 0.5, py: 1.2, fontSize: '0.9rem', borderRadius: 2.5 }}
             >
-              {isLoading ? (tab === 0 ? 'Signing in…' : 'Creating account…') : (tab === 0 ? 'Sign In' : 'Create Account')}
+              {isLoading
+                ? tab === 0
+                  ? 'Signing in…'
+                  : 'Creating account…'
+                : tab === 0
+                  ? 'Sign In'
+                  : 'Create Account'}
             </Button>
           </Box>
 
-          <Typography variant="caption" sx={{ display: 'block', textAlign: 'center', color: COLORS.dimText, mt: 2.5, lineHeight: 1.5 }}>
+          <Typography
+            variant="caption"
+            sx={{
+              display: 'block',
+              textAlign: 'center',
+              color: COLORS.dimText,
+              mt: 2.5,
+              lineHeight: 1.5,
+            }}
+          >
             Your conversations are private and isolated per session.
             <br />
             All answers are grounded in your uploaded documents.

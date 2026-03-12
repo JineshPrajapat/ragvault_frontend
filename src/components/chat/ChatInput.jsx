@@ -1,7 +1,13 @@
 import { useState, useRef, useCallback } from 'react';
 import {
-  Box, TextField, IconButton, Tooltip, Typography,
-  LinearProgress, alpha, keyframes,
+  Box,
+  TextField,
+  IconButton,
+  Tooltip,
+  Typography,
+  LinearProgress,
+  alpha,
+  keyframes,
 } from '@mui/material';
 import SendRoundedIcon from '@mui/icons-material/SendRounded';
 import StopRoundedIcon from '@mui/icons-material/StopRounded';
@@ -43,11 +49,7 @@ const ChatInput = ({ onSend, isSending, disabled }) => {
         flexShrink: 0,
       }}
     >
-      {isSending && (
-        <LinearProgress
-          sx={{ mb: 1.5, borderRadius: 4, height: 2 }}
-        />
-      )}
+      {isSending && <LinearProgress sx={{ mb: 1.5, borderRadius: 4, height: 2 }} />}
 
       <Box
         sx={{
@@ -66,7 +68,11 @@ const ChatInput = ({ onSend, isSending, disabled }) => {
           value={value}
           onChange={(e) => setValue(e.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder={disabled ? 'Select or create a session to start chatting…' : 'Ask a question about your documents…'}
+          placeholder={
+            disabled
+              ? 'Select or create a session to start chatting…'
+              : 'Ask a question about your documents…'
+          }
           disabled={disabled || isSending}
           variant="outlined"
           size="small"
@@ -96,7 +102,8 @@ const ChatInput = ({ onSend, isSending, disabled }) => {
               disabled={!canSend}
               aria-label="Send message"
               sx={{
-                width: 44, height: 44,
+                width: 44,
+                height: 44,
                 background: canSend
                   ? `linear-gradient(135deg, ${COLORS.amber}, ${COLORS.amberGlow})`
                   : COLORS.borderLine,
@@ -117,17 +124,27 @@ const ChatInput = ({ onSend, isSending, disabled }) => {
                 },
               }}
             >
-              {isSending
-                ? <StopRoundedIcon sx={{ fontSize: 20 }} />
-                : <SendRoundedIcon sx={{ fontSize: 18 }} />
-              }
+              {isSending ? (
+                <StopRoundedIcon sx={{ fontSize: 20 }} />
+              ) : (
+                <SendRoundedIcon sx={{ fontSize: 18 }} />
+              )}
             </IconButton>
           </Box>
         </Tooltip>
       </Box>
 
       {/* Hint */}
-      <Typography variant="caption" sx={{ display: 'block', textAlign: 'center', color: COLORS.dimText, mt: 1, fontSize: '0.68rem' }}>
+      <Typography
+        variant="caption"
+        sx={{
+          display: 'block',
+          textAlign: 'center',
+          color: COLORS.dimText,
+          mt: 1,
+          fontSize: '0.68rem',
+        }}
+      >
         Press Enter to send · Shift+Enter for new line · Answers are grounded in session documents
       </Typography>
     </Box>

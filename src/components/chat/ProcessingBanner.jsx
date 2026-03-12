@@ -18,16 +18,19 @@ const ProcessingBanner = ({ count, onViewDocs }) => (
     {/* Pulsing orb */}
     <Box
       sx={{
-        width: 72, height: 72,
+        width: 72,
+        height: 72,
         borderRadius: '50%',
         mb: 3,
         background: `radial-gradient(circle, ${alpha(COLORS.teal, 0.3)}, ${alpha(COLORS.teal, 0.05)})`,
         border: `2px solid ${alpha(COLORS.teal, 0.4)}`,
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
         animation: 'processPulse 2s ease-in-out infinite',
         '@keyframes processPulse': {
           '0%,100%': { boxShadow: `0 0 0 0 ${alpha(COLORS.teal, 0.3)}` },
-          '50%':     { boxShadow: `0 0 0 16px ${alpha(COLORS.teal, 0)}` },
+          '50%': { boxShadow: `0 0 0 16px ${alpha(COLORS.teal, 0)}` },
         },
       }}
     >
@@ -52,8 +55,8 @@ const ProcessingBanner = ({ count, onViewDocs }) => (
       variant="body2"
       sx={{ color: COLORS.mutedText, textAlign: 'center', maxWidth: 360, mb: 2.5, lineHeight: 1.7 }}
     >
-      Your documents are being processed and vectorised. This usually takes under a minute.
-      Chat will unlock automatically once ready.
+      Your documents are being processed and vectorised. This usually takes under a minute. Chat
+      will unlock automatically once ready.
     </Typography>
 
     <Button

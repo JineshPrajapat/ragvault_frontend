@@ -13,7 +13,6 @@ const App = () => {
     <BrowserRouter>
       <AuthInitializer>
         <Routes>
-
           <Route element={<PublicLayout />}>
             <Route path="/" element={<HomePage />} />
             <Route path="/login" element={<LoginPage />} />
@@ -29,11 +28,10 @@ const App = () => {
 
           {/* Fallback */}
           <Route path="*" element={<Navigate to="/chat" replace />} />
-
         </Routes>
       </AuthInitializer>
     </BrowserRouter>
-  )
+  );
 };
 
 export default App;

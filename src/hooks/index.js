@@ -10,11 +10,9 @@ export const useNotify = () => {
   return useCallback(
     ({ message, severity = 'info', duration = 4000 }) =>
       dispatch(addNotification({ message, severity, duration })),
-    [dispatch]
+    [dispatch],
   );
 };
-
-
 
 // // ──────────────────────────────────────────────
 // // useAutoScroll — Auto-scroll container to bottom

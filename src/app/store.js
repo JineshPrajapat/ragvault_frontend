@@ -4,7 +4,7 @@ import authReducer from '../features/auth/authSlice';
 import sessionsReducer from '../features/sessions/sessionsSlice';
 import chatReducer from '../features/chat/chatSlice';
 import uiReducer from '../features/ui/uiSlice';
-import documentsReducer from '../features/documents/documentsSlice'
+import documentsReducer from '../features/documents/documentsSlice';
 
 export const store = configureStore({
   reducer: {
@@ -15,8 +15,7 @@ export const store = configureStore({
     ui: uiReducer,
     documents: documentsReducer,
   },
-  middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware().concat(apiSlice.middleware),
+  middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(apiSlice.middleware),
   devTools: import.meta.env.DEV,
 });
 

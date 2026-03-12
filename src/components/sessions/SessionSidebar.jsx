@@ -8,12 +8,15 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { COLORS } from '../../theme';
 import {
   setDeletingSession,
-  selectRenamingSessionId, setRenamingSession,
+  selectRenamingSessionId,
+  setRenamingSession,
   selectDeletingSessionId,
 } from '../../features/sessions/sessionsSlice';
 import {
-  useGetSessionsQuery, useCreateSessionMutation,
-  useRenameSessionMutation, useDeleteSessionMutation,
+  useGetSessionsQuery,
+  useCreateSessionMutation,
+  useRenameSessionMutation,
+  useDeleteSessionMutation,
 } from '../../features/sessions/sessionsApi';
 import { selectCurrentUser } from '../../features/auth/authSlice';
 import { useNotify } from '../../hooks';
@@ -41,18 +44,28 @@ const SessionSidebar = () => {
   const [renameSession, { isLoading: isRenaming }] = useRenameSessionMutation();
   const [deleteSession, { isLoading: isDeleting }] = useDeleteSessionMutation();
 
-
   // "New Chat" modal state
   const [newChatOpen, setNewChatOpen] = useState(false);
   const [newChatTitle, setNewChatTitle] = useState('');
   const [newChatError, setNewChatError] = useState('');
 
-  const openNewChatModal = () => { setNewChatTitle(''); setNewChatError(''); setNewChatOpen(true); };
-  const closeNewChatModal = () => { setNewChatOpen(false); setNewChatTitle(''); setNewChatError(''); };
+  const openNewChatModal = () => {
+    setNewChatTitle('');
+    setNewChatError('');
+    setNewChatOpen(true);
+  };
+  const closeNewChatModal = () => {
+    setNewChatOpen(false);
+    setNewChatTitle('');
+    setNewChatError('');
+  };
 
   const handleCreateSession = async () => {
     const title = newChatTitle.trim();
-    if (!title) { setNewChatError('Please enter a session title.'); return; }
+    if (!title) {
+      setNewChatError('Please enter a session title.');
+      return;
+    }
     try {
       const result = await createSession({ title }).unwrap();
       navigate(`/chat/${result.cs_id}`);
@@ -63,15 +76,17 @@ const SessionSidebar = () => {
     }
   };
 
-
   // Inline rename state
   const [renameValue, setRenameValue] = useState('');
 
-  const handleStartRename = useCallback((session, e) => {
-    e.stopPropagation();
-    dispatch(setRenamingSession(session.cs_id));
-    setRenameValue(session.title);
-  }, [dispatch]);
+  const handleStartRename = useCallback(
+    (session, e) => {
+      e.stopPropagation();
+      dispatch(setRenamingSession(session.cs_id));
+      setRenameValue(session.title);
+    },
+    [dispatch],
+  );
 
   const handleSaveRename = async (sessionId) => {
     if (!renameValue.trim()) return handleCancelRename();
@@ -88,13 +103,12 @@ const SessionSidebar = () => {
     setRenameValue('');
   };
 
-  // Delete confirm 
+  // Delete confirm
   const handleConfirmDelete = async () => {
     try {
       await deleteSession(deletingId).unwrap();
       dispatch(removeSession(deletingId));
-      if (activeId === deletingId)
-        navigate('/chat', { replace: true });
+      if (activeId === deletingId) navigate('/chat', { replace: true });
       dispatch(setDeletingSession(null));
       notify({ message: 'Session deleted', severity: 'info' });
     } catch {
@@ -121,9 +135,13 @@ const SessionSidebar = () => {
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 3 }}>
             <Box
               sx={{
-                width: 32, height: 32, borderRadius: 2,
+                width: 32,
+                height: 32,
+                borderRadius: 2,
                 background: `linear-gradient(135deg, ${COLORS.amber}, ${COLORS.amberGlow})`,
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
                 boxShadow: `0 4px 14px ${alpha(COLORS.amber, 0.4)}`,
               }}
             >
@@ -132,11 +150,24 @@ const SessionSidebar = () => {
             <Box>
               <Typography
                 variant="h6"
-                sx={{ fontFamily: '"Syne", sans-serif', fontWeight: 700, fontSize: '1rem', lineHeight: 1, color: COLORS.brightText }}
+                sx={{
+                  fontFamily: '"Syne", sans-serif',
+                  fontWeight: 700,
+                  fontSize: '1rem',
+                  lineHeight: 1,
+                  color: COLORS.brightText,
+                }}
               >
                 RAGVault
               </Typography>
-              <Typography variant="caption" sx={{ color: COLORS.dimText, fontSize: '0.65rem', fontFamily: '"DM Mono", monospace' }}>
+              <Typography
+                variant="caption"
+                sx={{
+                  color: COLORS.dimText,
+                  fontSize: '0.65rem',
+                  fontFamily: '"DM Mono", monospace',
+                }}
+              >
                 AI · KNOWLEDGE ENGINE
               </Typography>
             </Box>
@@ -168,9 +199,16 @@ const SessionSidebar = () => {
         <Box sx={{ flex: 1, overflowY: 'auto', px: 1 }}>
           {isLoading ? (
             <Box sx={{ px: 1.5, display: 'flex', flexDirection: 'column', gap: 1 }}>
-              {Array(5).fill(0).map((_, i) => (
-                <Skeleton key={i} variant="rounded" height={56} sx={{ bgcolor: COLORS.borderLine, borderRadius: 2 }} />
-              ))}
+              {Array(5)
+                .fill(0)
+                .map((_, i) => (
+                  <Skeleton
+                    key={i}
+                    variant="rounded"
+                    height={56}
+                    sx={{ bgcolor: COLORS.borderLine, borderRadius: 2 }}
+                  />
+                ))}
             </Box>
           ) : sessions.length === 0 ? (
             <Box sx={{ px: 2, py: 3, textAlign: 'center' }}>
@@ -193,7 +231,10 @@ const SessionSidebar = () => {
                   onStartRename={(e) => handleStartRename(session, e)}
                   onSaveRename={() => handleSaveRename(session.cs_id)}
                   onCancelRename={handleCancelRename}
-                  onDelete={(e) => { e.stopPropagation(); dispatch(setDeletingSession(session.cs_id)); }}
+                  onDelete={(e) => {
+                    e.stopPropagation();
+                    dispatch(setDeletingSession(session.cs_id));
+                  }}
                   isRenameLoading={isRenaming}
                 />
               ))}
@@ -210,7 +251,10 @@ const SessionSidebar = () => {
         title={newChatTitle}
         error={newChatError}
         isCreating={isCreating}
-        onTitleChange={(v) => { setNewChatTitle(v); if (newChatError) setNewChatError(''); }}
+        onTitleChange={(v) => {
+          setNewChatTitle(v);
+          if (newChatError) setNewChatError('');
+        }}
         onSubmit={handleCreateSession}
         onClose={closeNewChatModal}
       />
@@ -228,6 +272,5 @@ const SessionSidebar = () => {
     </>
   );
 };
-
 
 export default SessionSidebar;

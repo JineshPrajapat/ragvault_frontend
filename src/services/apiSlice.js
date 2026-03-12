@@ -5,11 +5,10 @@ const BASE_URL = import.meta.env.VITE_API_URL;
 
 const baseQuery = fetchBaseQuery({
   baseUrl: BASE_URL,
-  prepareHeaders: (headers, { }) => {
+  prepareHeaders: (headers, {}) => {
     const token = tokenService.getAccessToken();
 
-    if (token)
-      headers.set('Authorization', `Bearer ${token}`);
+    if (token) headers.set('Authorization', `Bearer ${token}`);
 
     if (!headers.get('Content-Type')) {
       headers.set('Content-Type', 'application/json');
@@ -41,29 +40,27 @@ const baseQueryWithReauth = async (args, api, extraOptions) => {
     const refreshResponse = await fetch(`${BASE_URL}/auth/refresh-token`, {
       method: 'POST',
       headers: {
-          "Content-Type": "application/json",
-          "app-token": import.meta.env.VITE_APP_TOKEN,
-        },
+        'Content-Type': 'application/json',
+        'app-token': import.meta.env.VITE_APP_TOKEN,
+      },
       body: JSON.stringify({ refresh_token: refreshToken }),
     });
 
     const refreshData = await refreshResponse.json();
 
-    if (refreshData.status !== "success") {
+    if (refreshData.status !== 'success') {
       logout(api);
       return;
     }
 
     tokenService.setTokens(refreshData.data);
     result = await attemptQuery();
-
   } catch (err) {
     handleError(err, api);
     return { data: { status: 'error', message: 'Network error', code: 500 } };
   }
 
   return handleResponse(result);
-
 };
 
 const handleResponse = (result) => {
@@ -73,12 +70,12 @@ const handleResponse = (result) => {
 
   const { status, message, code } = result.data;
 
-  if (status === "error") {
+  if (status === 'error') {
     return {
       data: {
-        status: "error",
-        message: message || "Network Error",
-        code: code || 500
+        status: 'error',
+        message: message || 'Network Error',
+        code: code || 500,
       },
     };
   }
@@ -92,7 +89,7 @@ const logout = (api) => {
 };
 
 const handleError = (err, api) => {
-  console.error("Error during token refresh:", err);
+  console.error('Error during token refresh:', err);
   logout(api);
 };
 
@@ -100,5 +97,5 @@ export const apiSlice = createApi({
   reducerPath: 'api',
   baseQuery: baseQueryWithReauth,
   tagTypes: ['Session', 'Message', 'Document'],
-  endpoints: () => ({}), 
+  endpoints: () => ({}),
 });

@@ -30,5 +30,5 @@ export const tokenService = {
     localStorage.removeItem(REFRESH_TOKEN);
     localStorage.removeItem(ACCESS_EXPIRES);
     localStorage.removeItem(REFRESH_EXPIRES);
-  }
+  },
 };

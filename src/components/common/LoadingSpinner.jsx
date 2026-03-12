@@ -12,7 +12,8 @@ const TypingDots = () => (
       <Box
         key={i}
         sx={{
-          width: 7, height: 7,
+          width: 7,
+          height: 7,
           borderRadius: '50%',
           background: COLORS.amber,
           animation: `${pulse} 1.2s ease-in-out infinite`,

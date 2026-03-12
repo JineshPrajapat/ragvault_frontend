@@ -1,6 +1,12 @@
 import {
-  Dialog, DialogTitle, DialogContent, DialogActions,
-  Button, Typography, Box, alpha,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  Button,
+  Typography,
+  Box,
+  alpha,
 } from '@mui/material';
 import WarningAmberRoundedIcon from '@mui/icons-material/WarningAmberRounded';
 import { COLORS } from '../../theme';
@@ -36,16 +42,22 @@ const ConfirmDialog = ({
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
           <Box
             sx={{
-              width: 36, height: 36,
+              width: 36,
+              height: 36,
               borderRadius: 2,
               background: alpha(color, 0.12),
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
               flexShrink: 0,
             }}
           >
             <WarningAmberRoundedIcon sx={{ color, fontSize: 20 }} />
           </Box>
-          <Typography variant="h6" sx={{ fontWeight: 600, fontSize: '1rem', color: COLORS.brightText }}>
+          <Typography
+            variant="h6"
+            sx={{ fontWeight: 600, fontSize: '1rem', color: COLORS.brightText }}
+          >
             {title}
           </Typography>
         </Box>

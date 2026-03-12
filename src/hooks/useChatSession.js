@@ -22,19 +22,19 @@ const PAGE_SIZE = 20;
 
 export const useChatSession = (sessionId) => {
   const dispatch = useDispatch();
-  const notify   = useNotify();
-  const messages       = useSelector(selectMessages(sessionId));
-  const isSending      = useSelector(selectIsSending(sessionId));
-  const isLoading      = useSelector(selectIsLoading(sessionId));
-  const hasMore        = useSelector(selectHasMore(sessionId));
-  const isInitialized  = useSelector(selectIsInitialized(sessionId));
+  const notify = useNotify();
+  const messages = useSelector(selectMessages(sessionId));
+  const isSending = useSelector(selectIsSending(sessionId));
+  const isLoading = useSelector(selectIsLoading(sessionId));
+  const hasMore = useSelector(selectHasMore(sessionId));
+  const isInitialized = useSelector(selectIsInitialized(sessionId));
   const [offset, setOffset] = useState(0);
 
   const [askQuestion] = useAskQuestionMutation();
 
   const { data, isFetching, isSuccess } = useGetMessagesQuery(
     { sessionId, offset, limit: PAGE_SIZE },
-    { skip: !sessionId }
+    { skip: !sessionId },
   );
 
   // Reset when session changes
@@ -57,7 +57,7 @@ export const useChatSession = (sessionId) => {
         messages: fetched,
         hasMore: fetched.length === PAGE_SIZE,
         offset,
-      })
+      }),
     );
   }, [data, sessionId, offset, dispatch]);
 
@@ -68,74 +68,84 @@ export const useChatSession = (sessionId) => {
     setOffset((prev) => prev + PAGE_SIZE);
   }, [hasMore, isFetching, sessionId]);
 
-  const sendMessage = useCallback(async (question) => {
-    if (!sessionId || !question.trim() || isSending) 
-      return;
+  const sendMessage = useCallback(
+    async (question) => {
+      if (!sessionId || !question.trim() || isSending) return;
 
-    const sid   = sessionId;
-    const tempId = genTempId();
+      const sid = sessionId;
+      const tempId = genTempId();
 
-    // user message bubbble appended
-    dispatch(appendMessage({
-      sessionId: sid,
-      message: {
-        tempId,
-        role:       'user',
-        content:    { type: 'text', text: question },
-        created_at: new Date().toISOString(),
-      },
-    }));
+      // user message bubbble appended
+      dispatch(
+        appendMessage({
+          sessionId: sid,
+          message: {
+            tempId,
+            role: 'user',
+            content: { type: 'text', text: question },
+            created_at: new Date().toISOString(),
+          },
+        }),
+      );
 
-    // Typing indicator bubble
-    const typingTempId = `${tempId}_typing`;
-    dispatch(appendMessage({
-      sessionId: sid,
-      message: {
-        tempId:     typingTempId,
-        role:       'assistant',
-        content:    { type: 'typing' },
-        created_at: null,
-        isTyping:   true,
-      },
-    }));
+      // Typing indicator bubble
+      const typingTempId = `${tempId}_typing`;
+      dispatch(
+        appendMessage({
+          sessionId: sid,
+          message: {
+            tempId: typingTempId,
+            role: 'assistant',
+            content: { type: 'typing' },
+            created_at: null,
+            isTyping: true,
+          },
+        }),
+      );
 
-    dispatch(setSessionSending({ sessionId: sid, value: true }));
-    dispatch(setSessionError({ sessionId: sid, error: null }));
+      dispatch(setSessionSending({ sessionId: sid, value: true }));
+      dispatch(setSessionError({ sessionId: sid, error: null }));
 
-    try {
-      const result = await askQuestion({ sessionId: sid, question, top_k: 10 })
-      if (result?.data.status === 'error') {
-        throw result?.data ; 
+      try {
+        const result = await askQuestion({ sessionId: sid, question, top_k: 10 });
+        if (result?.data.status === 'error') {
+          throw result?.data;
+        }
+
+        // Remove typing bubble and append real response — always to `sid`, not current sessionId
+        dispatch(removeTempMessage({ sessionId: sid, tempId: typingTempId }));
+        dispatch(
+          appendMessage({
+            sessionId: sid,
+            message: result?.data,
+          }),
+        );
+      } catch (error) {
+        dispatch(removeTempMessage({ sessionId: sid, tempId: typingTempId }));
+
+        const errorMessage = error?.message;
+        const statusCode = error?.code;
+
+        dispatch(
+          appendMessage({
+            sessionId: sid,
+            message: {
+              role: 'assistant',
+              content: { type: 'error', message: errorMessage, statusCode },
+              created_at: new Date().toISOString(),
+            },
+          }),
+        );
+        const detail = error?.data?.detail ?? '';
+        if (detail && !detail.toLowerCase().includes('document')) {
+          notify({ message: 'Failed to get a response. Please try again.', severity: 'error' });
+        }
+      } finally {
+        dispatch(setSessionSending({ sessionId: sid, value: false }));
       }
-
-      // Remove typing bubble and append real response — always to `sid`, not current sessionId
-      dispatch(removeTempMessage({ sessionId: sid, tempId: typingTempId }));
-      dispatch(appendMessage({
-        sessionId: sid,
-        message: result?.data,
-      }));
-    } catch (error) {
-      dispatch(removeTempMessage({ sessionId: sid, tempId: typingTempId }));
-
-      const errorMessage = error?.message;
-      const statusCode   = error?.code;
-
-      dispatch(appendMessage({
-        sessionId: sid,
-        message: {
-          role:       'assistant',
-          content:    { type: 'error', message: errorMessage, statusCode },
-          created_at: new Date().toISOString(),
-        },
-      }));
-      const detail = error?.data?.detail ?? '';
-      if (detail && !detail.toLowerCase().includes('document')) {
-        notify({ message: 'Failed to get a response. Please try again.', severity: 'error' });
-      }
-    } finally {
-      dispatch(setSessionSending({ sessionId: sid, value: false }));
-    }
-  }, [sessionId, isSending, dispatch, askQuestion, notify]);
+    },
+    [sessionId, isSending, dispatch, askQuestion, notify],
+  );
 
   return {
     messages,
@@ -147,20 +157,6 @@ export const useChatSession = (sessionId) => {
     loadMoreMessages,
   };
 };
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 // The single hook that owns ALL async chat logic for one session.
 // ChatWindow just renders — this hook does all the work.

@@ -22,11 +22,16 @@ const COLORS = {
   success: '#10B981',
   successDim: '#064E3B',
 };
- 
+
 const theme = createTheme({
   palette: {
     mode: 'dark',
-    primary: { main: COLORS.amber, light: COLORS.amberGlow, dark: COLORS.amberDim, contrastText: '#000' },
+    primary: {
+      main: COLORS.amber,
+      light: COLORS.amberGlow,
+      dark: COLORS.amberDim,
+      contrastText: '#000',
+    },
     secondary: { main: COLORS.teal, light: '#38BDF8', dark: COLORS.tealDim },
     background: { default: COLORS.inkBlack, paper: COLORS.deepSlate },
     text: { primary: COLORS.brightText, secondary: COLORS.bodyText, disabled: COLORS.dimText },
@@ -79,7 +84,11 @@ const theme = createTheme({
         outlined: {
           borderColor: COLORS.borderLine,
           color: COLORS.bodyText,
-          '&:hover': { borderColor: COLORS.amber, color: COLORS.amber, background: alpha(COLORS.amber, 0.06) },
+          '&:hover': {
+            borderColor: COLORS.amber,
+            color: COLORS.amber,
+            background: alpha(COLORS.amber, 0.06),
+          },
         },
       },
     },
@@ -90,7 +99,10 @@ const theme = createTheme({
             background: COLORS.panelBlue,
             '& fieldset': { borderColor: COLORS.borderLine },
             '&:hover fieldset': { borderColor: COLORS.dimText },
-            '&.Mui-focused fieldset': { borderColor: COLORS.amber, boxShadow: `0 0 0 3px ${alpha(COLORS.amber, 0.12)}` },
+            '&.Mui-focused fieldset': {
+              borderColor: COLORS.amber,
+              boxShadow: `0 0 0 3px ${alpha(COLORS.amber, 0.12)}`,
+            },
           },
         },
       },

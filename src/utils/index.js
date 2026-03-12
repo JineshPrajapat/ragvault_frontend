@@ -18,8 +18,11 @@ export const formatDate = (dateStr) => {
 export const formatFullDate = (dateStr) => {
   if (!dateStr) return '';
   return new Date(dateStr).toLocaleString('en-US', {
-    month: 'short', day: 'numeric', year: 'numeric',
-    hour: '2-digit', minute: '2-digit',
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
   });
 };
 
@@ -28,8 +31,11 @@ export const formatFullDate = (dateStr) => {
 export const parseMessageContent = (content) => {
   if (!content) return { type: 'text', text: '' };
   if (typeof content === 'object') return content;
-  try { return JSON.parse(content); }
-  catch { return { type: 'text', text: String(content) }; }
+  try {
+    return JSON.parse(content);
+  } catch {
+    return { type: 'text', text: String(content) };
+  }
 };
 
 // ── Generate temp ID for optimistic updates ──
@@ -41,8 +47,7 @@ export const truncate = (str, maxLen = 40) =>
   str && str.length > maxLen ? `${str.slice(0, maxLen)}…` : str;
 
 // ── Capitalize first letter ──────────────────
-export const capitalize = (str) =>
-  str ? str.charAt(0).toUpperCase() + str.slice(1) : '';
+export const capitalize = (str) => (str ? str.charAt(0).toUpperCase() + str.slice(1) : '');
 
 // ── Build user initials ──────────────────────
 export const getInitials = (name) => {

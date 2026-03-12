@@ -31,7 +31,6 @@ const ChatPage = () => {
 
   return (
     <Box sx={{ display: 'flex', height: '100vh', background: COLORS.inkBlack, overflow: 'hidden' }}>
-
       <>
         {/* Desktop Sidebar: always visible*/}
         {!isMobile && <SessionSidebar />}
@@ -51,8 +50,15 @@ const ChatPage = () => {
       </>
 
       {/* Right panel- <Outlet>  */}
-      <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', position: 'relative' }}>
-
+      <Box
+        sx={{
+          flex: 1,
+          display: 'flex',
+          flexDirection: 'column',
+          overflow: 'hidden',
+          position: 'relative',
+        }}
+      >
         {/* Mobile hamburger button */}
         {isMobile && (
           <Box sx={{ position: 'absolute', top: 14, left: 14, zIndex: 10 }}>
@@ -73,7 +79,15 @@ const ChatPage = () => {
         <Outlet />
 
         {!sessionId && (
-          <Box sx={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%' }}>
+          <Box
+            sx={{
+              flex: 1,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              height: '100%',
+            }}
+          >
             <EmptyState
               icon={ChatBubbleOutlineRoundedIcon}
               title="Select or create a session"
@@ -82,7 +96,6 @@ const ChatPage = () => {
           </Box>
         )}
       </Box>
-
     </Box>
   );
 };

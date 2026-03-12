@@ -10,9 +10,11 @@ const SessionChatView = () => {
   const { sessionId } = useParams();
   const navigate = useNavigate();
   const notify = useNotify();
-  const isAuthenticated = useSelector(selectIsAuthenticated)
+  const isAuthenticated = useSelector(selectIsAuthenticated);
 
-  const { data: sessions = [], isLoading } = useGetSessionsQuery(undefined, { skip: !isAuthenticated, });
+  const { data: sessions = [], isLoading } = useGetSessionsQuery(undefined, {
+    skip: !isAuthenticated,
+  });
 
   useEffect(() => {
     if (isLoading || !sessions.length) return;
@@ -28,7 +30,9 @@ const SessionChatView = () => {
     const session = sessions.find((s) => s.cs_id === sessionId);
     const title = session?.title || 'Chat';
     document.title = `${title} - RAGVault`;
-    return () => { document.title = 'RAGVault'; };
+    return () => {
+      document.title = 'RAGVault';
+    };
   }, [sessionId, sessions]);
 
   return <ChatWindow />;

@@ -11,18 +11,22 @@ const AuthInitializer = ({ children }) => {
   });
 
   if (token && isLoading) {
-    return <Box sx={{
-      display: "flex",
-      justifyContent: "center",
-      alignItems: "center",
-      flexDirection: "column",
-      gap: 2,
-      height: "100vh",
-      background: "transparent"
-    }}>
-      <TypingDots />
-      <p>Initializing session...</p>
-    </Box>;
+    return (
+      <Box
+        sx={{
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          flexDirection: 'column',
+          gap: 2,
+          height: '100vh',
+          background: 'transparent',
+        }}
+      >
+        <TypingDots />
+        <p>Initializing session...</p>
+      </Box>
+    );
   }
 
   return children;

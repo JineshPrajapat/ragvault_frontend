@@ -8,9 +8,14 @@ const TypingIndicator = () => (
     {/* AI avatar */}
     <Box
       sx={{
-        width: 32, height: 32, borderRadius: 2, flexShrink: 0,
+        width: 32,
+        height: 32,
+        borderRadius: 2,
+        flexShrink: 0,
         background: `linear-gradient(135deg, ${COLORS.amber}, ${COLORS.amberDim})`,
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
         mt: 0.5,
       }}
     >
@@ -20,7 +25,8 @@ const TypingIndicator = () => (
     {/* Bubble */}
     <Box
       sx={{
-        px: 2.5, py: 1.75,
+        px: 2.5,
+        py: 1.75,
         background: COLORS.panelBlue,
         border: `1px solid ${COLORS.borderLine}`,
         borderRadius: '4px 16px 16px 16px',

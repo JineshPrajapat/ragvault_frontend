@@ -1,7 +1,11 @@
 import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
-import { useGetDocumentsQuery, useUploadDocumentMutation, useDeleteDocumentMutation } from '../features/documents/documentsApi';
+import {
+  useGetDocumentsQuery,
+  useUploadDocumentMutation,
+  useDeleteDocumentMutation,
+} from '../features/documents/documentsApi';
 import { openDocViewer } from '../features/documents/documentsSlice';
 import { useNotify } from './index';
 
@@ -13,7 +17,6 @@ export const useDocuments = () => {
   const notify = useNotify();
 
   const [pollInterval, setPollInterval] = useState(0);
-
 
   const {
     data: docs = [],
@@ -34,9 +37,7 @@ export const useDocuments = () => {
     }
 
     const needsPolling = docs.some(
-      (d) =>
-        d.processing_status === 'uploaded' ||
-        d.processing_status === 'processing'
+      (d) => d.processing_status === 'uploaded' || d.processing_status === 'processing',
     );
 
     setPollInterval(needsPolling ? POLL_INTERVAL_MS : 0);
@@ -44,7 +45,7 @@ export const useDocuments = () => {
 
   const indexedDocs = docs.filter((d) => d.processing_status === 'indexed');
   const processingDocs = docs.filter(
-    (d) => d.processing_status === 'processing' || d.processing_status === 'uploaded'
+    (d) => d.processing_status === 'processing' || d.processing_status === 'uploaded',
   );
   const failedDocs = docs.filter((d) => d.processing_status === 'failed');
   const hasAnyDocs = docs.length > 0;
@@ -77,12 +78,14 @@ export const useDocuments = () => {
   };
 
   const openPdf = (doc) => {
-    dispatch(openDocViewer({
-      cd_id: doc.cd_id,
-      file_name: doc.file_name,
-      file_path: doc.file_path,
-      sessionId,
-    }));
+    dispatch(
+      openDocViewer({
+        cd_id: doc.cd_id,
+        file_name: doc.file_name,
+        file_path: doc.file_path,
+        sessionId,
+      }),
+    );
   };
 
   return {
@@ -109,6 +112,6 @@ export const useDocuments = () => {
 // Pure helper — kept outside the hook so it doesn't recreate on every render
 function shouldPoll(docs) {
   return docs.some(
-    (d) => d.processing_status === 'uploaded' || d.processing_status === 'processing'
+    (d) => d.processing_status === 'uploaded' || d.processing_status === 'processing',
   );
 }

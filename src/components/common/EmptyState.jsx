@@ -1,14 +1,7 @@
 import { Box, Typography, Button, alpha } from '@mui/material';
 import { COLORS } from '../../theme';
 
-const EmptyState = ({
-  icon: Icon,
-  title,
-  description,
-  action,
-  actionLabel,
-  compact = false,
-}) => (
+const EmptyState = ({ icon: Icon, title, description, action, actionLabel, compact = false }) => (
   <Box
     sx={{
       display: 'flex',
@@ -54,7 +47,12 @@ const EmptyState = ({
     </Box>
 
     {action && actionLabel && (
-      <Button variant="contained" onClick={action} size={compact ? 'small' : 'medium'} sx={{ mt: 0.5 }}>
+      <Button
+        variant="contained"
+        onClick={action}
+        size={compact ? 'small' : 'medium'}
+        sx={{ mt: 0.5 }}
+      >
         {actionLabel}
       </Button>
     )}

@@ -8,16 +8,18 @@ import Footer from '../components/home/Footer';
 import { COLORS } from '../theme';
 
 const HomePage = () => (
-  <Box sx={{ 
-    minHeight: '100vh', 
-    bgcolor: COLORS.inkBlack,
-    backgroundImage: `radial-gradient(circle at 2px 2px, ${alpha(COLORS.borderLine, 0.15)} 1px, transparent 0)`,
-    backgroundSize: '40px 40px',
-  }}>
+  <Box
+    sx={{
+      minHeight: '100vh',
+      bgcolor: COLORS.inkBlack,
+      backgroundImage: `radial-gradient(circle at 2px 2px, ${alpha(COLORS.borderLine, 0.15)} 1px, transparent 0)`,
+      backgroundSize: '40px 40px',
+    }}
+  >
     <Header />
     <Hero />
     <Box sx={{ py: 10 }}>
-       <HowItWorks />
+      <HowItWorks />
     </Box>
     <Features />
     <CTA />

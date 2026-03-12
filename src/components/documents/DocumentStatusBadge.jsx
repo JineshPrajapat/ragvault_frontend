@@ -71,7 +71,9 @@ const DocumentStatusBadge = ({ status, compact = false }) => {
         sx={{
           fontSize: compact ? 11 : 13,
           color: cfg.color,
-          animation: cfg.animate ? `${cfg.animate} ${status === 'processing' ? '1s' : '1.8s'} linear infinite` : 'none',
+          animation: cfg.animate
+            ? `${cfg.animate} ${status === 'processing' ? '1s' : '1.8s'} linear infinite`
+            : 'none',
         }}
       />
       <Typography

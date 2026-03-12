@@ -14,10 +14,10 @@ const MessageList = ({
   indexedDocCount,
   onLoadMore,
 }) => {
-  const scrollRef    = useRef(null);
+  const scrollRef = useRef(null);
   const isAtBottomRef = useRef(true);
-  const prevMsgCount  = useRef(0);
-  const prevScrollH   = useRef(0);
+  const prevMsgCount = useRef(0);
+  const prevScrollH = useRef(0);
 
   // ── Track whether user is near the bottom ──────────────────────────────
   const handleScroll = useCallback(() => {
@@ -140,7 +140,7 @@ const MessageList = ({
             message={msg}
             isOptimistic={!!msg.tempId && !msg.isTyping}
           />
-        )
+        ),
       )}
     </Box>
   );

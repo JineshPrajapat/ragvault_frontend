@@ -6,11 +6,16 @@ export const sessionsApi = apiSlice.injectEndpoints({
       query: () => `/sessions`,
       providesTags: (result) =>
         result
-          ? [...result.map(({ cs_id }) => ({ type: 'Session', id: cs_id })), { type: 'Session', id: 'LIST' }]
+          ? [
+              ...result.map(({ cs_id }) => ({ type: 'Session', id: cs_id })),
+              { type: 'Session', id: 'LIST' },
+            ]
           : [{ type: 'Session', id: 'LIST' }],
       // Sort by last activity desc
       transformResponse: (response) =>
-        [...(response || [])].sort((a, b) => new Date(b.updated_at || b.created_at) - new Date(a.updated_at || a.created_at)),
+        [...(response || [])].sort(
+          (a, b) => new Date(b.updated_at || b.created_at) - new Date(a.updated_at || a.created_at),
+        ),
     }),
 
     createSession: builder.mutation({
@@ -33,10 +38,13 @@ export const sessionsApi = apiSlice.injectEndpoints({
           sessionsApi.util.updateQueryData('getSessions', userId, (draft) => {
             const session = draft.find((s) => s.cs_id === sessionId);
             if (session) session.title = title;
-          })
+          }),
         );
-        try { await queryFulfilled; }
-        catch { patch.undo(); }
+        try {
+          await queryFulfilled;
+        } catch {
+          patch.undo();
+        }
       },
       invalidatesTags: (_r, _e, { sessionId }) => [{ type: 'Session', id: sessionId }],
     }),

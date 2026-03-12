@@ -3,7 +3,6 @@ import { setCredentials, setAuthError, setAuthLoading, logout, setUser } from '.
 
 export const authApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
-
     login: builder.mutation({
       queryFn: async ({ email, password }, { dispatch }, _extraOptions, baseQuery) => {
         dispatch(setAuthLoading(true));
@@ -52,17 +51,18 @@ export const authApi = apiSlice.injectEndpoints({
     }),
 
     getUser: builder.query({
-        queryFn : async (_arg, { dispatch }, _extraOptions, baseQuery) =>{
-            const result = await baseQuery({ url:'/user/profile', method: 'GET'})
-            if (result.error) {
-                dispatch(setAuthError(result.error?.data?.detail || 'Failed to fetch user profile.'));
-                return { error: result.error };
-            }
-            dispatch(setUser(result.data));
-            return { data: result.data };
+      queryFn: async (_arg, { dispatch }, _extraOptions, baseQuery) => {
+        const result = await baseQuery({ url: '/user/profile', method: 'GET' });
+        if (result.error) {
+          dispatch(setAuthError(result.error?.data?.detail || 'Failed to fetch user profile.'));
+          return { error: result.error };
         }
-    })
+        dispatch(setUser(result.data));
+        return { data: result.data };
+      },
+    }),
   }),
 });
 
-export const { useLoginMutation, useRegisterMutation, useLogoutUserMutation, useGetUserQuery } = authApi;
+export const { useLoginMutation, useRegisterMutation, useLogoutUserMutation, useGetUserQuery } =
+  authApi;

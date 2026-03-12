@@ -18,16 +18,17 @@ export const fmtSize = (bytes) => {
 const DocumentRow = ({ doc, onOpen, onDelete }) => {
   const isReady = doc.processing_status === 'indexed';
   const isFailed = doc.processing_status === 'failed';
-  const isProcessing = doc.processing_status === 'processing' || doc.processing_status === 'uploaded';
+  const isProcessing =
+    doc.processing_status === 'processing' || doc.processing_status === 'uploaded';
 
   // Border tint: error red for failed, success green for ready, neutral otherwise
-  const borderColor =
-    isFailed ? alpha(COLORS.error, 0.22) :
-      isReady ? alpha(COLORS.success, 0.14) :
-        COLORS.borderLine;
+  const borderColor = isFailed
+    ? alpha(COLORS.error, 0.22)
+    : isReady
+      ? alpha(COLORS.success, 0.14)
+      : COLORS.borderLine;
 
-  const hoverBorderColor =
-    isFailed ? alpha(COLORS.error, 0.4) : alpha(COLORS.amber, 0.22);
+  const hoverBorderColor = isFailed ? alpha(COLORS.error, 0.4) : alpha(COLORS.amber, 0.22);
 
   // Icon colour follows status
   const iconColor = isFailed ? COLORS.error : COLORS.amber;
@@ -53,23 +54,37 @@ const DocumentRow = ({ doc, onOpen, onDelete }) => {
       }}
     >
       {/* File icon */}
-      <Box sx={{
-        width: 32, height: 32, borderRadius: 1.5, flexShrink: 0,
-        background: alpha(iconColor, 0.1),
-        border: `1px solid ${alpha(iconColor, 0.2)}`,
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        mt: 0.25,
-      }}>
+      <Box
+        sx={{
+          width: 32,
+          height: 32,
+          borderRadius: 1.5,
+          flexShrink: 0,
+          background: alpha(iconColor, 0.1),
+          border: `1px solid ${alpha(iconColor, 0.2)}`,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          mt: 0.25,
+        }}
+      >
         <ArticleRoundedIcon sx={{ fontSize: 16, color: iconColor }} />
       </Box>
 
       {/* File info */}
       <Box sx={{ flex: 1, minWidth: 0 }}>
         <Tooltip title={doc.file_name} placement="top-start">
-          <Typography variant="body2" noWrap sx={{
-            fontWeight: 500, fontSize: '0.82rem', lineHeight: 1.3, cursor: 'default',
-            color: isFailed ? COLORS.error : COLORS.brightText,
-          }}>
+          <Typography
+            variant="body2"
+            noWrap
+            sx={{
+              fontWeight: 500,
+              fontSize: '0.82rem',
+              lineHeight: 1.3,
+              cursor: 'default',
+              color: isFailed ? COLORS.error : COLORS.brightText,
+            }}
+          >
             {doc.file_name}
           </Typography>
         </Tooltip>
@@ -89,8 +104,16 @@ const DocumentRow = ({ doc, onOpen, onDelete }) => {
 
         {/* Error hint */}
         {isFailed && doc.error_message && (
-          <Typography variant="caption"
-            sx={{ color: COLORS.error, fontSize: '0.68rem', display: 'block', mt: 0.3, lineHeight: 1.4 }}>
+          <Typography
+            variant="caption"
+            sx={{
+              color: COLORS.error,
+              fontSize: '0.68rem',
+              display: 'block',
+              mt: 0.3,
+              lineHeight: 1.4,
+            }}
+          >
             {doc.error_message}
           </Typography>
         )}
@@ -101,10 +124,16 @@ const DocumentRow = ({ doc, onOpen, onDelete }) => {
         {/* View PDF — only for indexed */}
         {isReady && (
           <Tooltip title="View PDF">
-            <IconButton size="small" onClick={onOpen} sx={{
-              width: 28, height: 28, color: COLORS.dimText,
-              '&:hover': { color: COLORS.amber, background: alpha(COLORS.amber, 0.1) },
-            }}>
+            <IconButton
+              size="small"
+              onClick={onOpen}
+              sx={{
+                width: 28,
+                height: 28,
+                color: COLORS.dimText,
+                '&:hover': { color: COLORS.amber, background: alpha(COLORS.amber, 0.1) },
+              }}
+            >
               <OpenInNewRoundedIcon sx={{ fontSize: 15 }} />
             </IconButton>
           </Tooltip>
@@ -116,7 +145,9 @@ const DocumentRow = ({ doc, onOpen, onDelete }) => {
             size="small"
             onClick={onDelete}
             sx={{
-              width: 28, height: 28, color: COLORS.dimText,
+              width: 28,
+              height: 28,
+              color: COLORS.dimText,
               '&:hover': { color: COLORS.error, background: alpha(COLORS.error, 0.1) },
             }}
           >

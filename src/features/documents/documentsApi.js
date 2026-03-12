@@ -2,12 +2,9 @@ import { apiSlice } from '../../services/apiSlice';
 
 export const documentsApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
-
     getDocuments: builder.query({
       query: (sessionId) => `/sessions/${sessionId}/documents`,
-      providesTags: (_result, _err, sessionId) => [
-        { type: 'Document', id: sessionId },
-      ],
+      providesTags: (_result, _err, sessionId) => [{ type: 'Document', id: sessionId }],
       transformResponse: (response) => response?.data || response || [],
     }),
 
@@ -22,21 +19,18 @@ export const documentsApi = apiSlice.injectEndpoints({
           formData: true,
         };
       },
-      invalidatesTags: (_result, _err, { sessionId }) => [
-        { type: 'Document', id: sessionId },
-      ],
+      invalidatesTags: (_result, _err, { sessionId }) => [{ type: 'Document', id: sessionId }],
     }),
 
     deleteDocument: builder.mutation({
       query: ({ sessionId, documentId }) => ({
-        url:    `/sessions/${sessionId}/documents/${documentId}`,
+        url: `/sessions/${sessionId}/documents/${documentId}`,
         method: 'DELETE',
       }),
-      invalidatesTags: (_result, _err, { sessionId }) => [
-        { type: 'Document', id: sessionId },
-      ],
+      invalidatesTags: (_result, _err, { sessionId }) => [{ type: 'Document', id: sessionId }],
     }),
   }),
 });
 
-export const { useGetDocumentsQuery, useUploadDocumentMutation, useDeleteDocumentMutation } = documentsApi;
+export const { useGetDocumentsQuery, useUploadDocumentMutation, useDeleteDocumentMutation } =
+  documentsApi;

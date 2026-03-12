@@ -11,11 +11,8 @@ import { useNotify } from '../../hooks';
 
 const DocumentList = () => {
   const notify = useNotify();
-  const {
-    docs, indexedDocs,
-    isLoading, isFetching, isPolling,
-    refetch, openPdf, deleteDocument,
-  } = useDocuments();
+  const { docs, indexedDocs, isLoading, isFetching, isPolling, refetch, openPdf, deleteDocument } =
+    useDocuments();
 
   const [pendingDelete, setPendingDelete] = useState(null);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -25,8 +22,7 @@ const DocumentList = () => {
   }, []);
 
   const handleDeleteCancel = useCallback(() => {
-    if (isDeleting) 
-      return;
+    if (isDeleting) return;
     setPendingDelete(null);
   }, [isDeleting]);
 
@@ -40,19 +36,26 @@ const DocumentList = () => {
     setPendingDelete(null);
 
     if (ok) {
-      notify({ message: `"${pendingDelete.file_name}" deleted successfully.`, severity: 'success' });
+      notify({
+        message: `"${pendingDelete.file_name}" deleted successfully.`,
+        severity: 'success',
+      });
     } else {
       notify({ message: error || 'Failed to delete document.', severity: 'error' });
     }
   }, [pendingDelete, isDeleting, deleteDocument, notify]);
 
-  //  Loading skeleton 
+  //  Loading skeleton
   if (isLoading) {
     return (
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
         {[0, 1, 2].map((i) => (
-          <Skeleton key={i} variant="rounded" height={64}
-            sx={{ bgcolor: COLORS.borderLine, borderRadius: 2 }} />
+          <Skeleton
+            key={i}
+            variant="rounded"
+            height={64}
+            sx={{ bgcolor: COLORS.borderLine, borderRadius: 2 }}
+          />
         ))}
       </Box>
     );
@@ -77,32 +80,48 @@ const DocumentList = () => {
       {/* ── Summary + controls row ─────────────────────────────────────── */}
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.5 }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-          <Typography variant="caption" sx={{
-            color: COLORS.dimText,
-            fontFamily: '"DM Mono", monospace',
-            fontSize: '0.68rem',
-          }}>
+          <Typography
+            variant="caption"
+            sx={{
+              color: COLORS.dimText,
+              fontFamily: '"DM Mono", monospace',
+              fontSize: '0.68rem',
+            }}
+          >
             {docs.length} FILE{docs.length !== 1 ? 'S' : ''} · {indexedCount} READY
           </Typography>
 
           {/* Live polling pulse */}
           {isPolling && (
-            <Box sx={{
-              display: 'flex', alignItems: 'center', gap: 0.4,
-              px: 1, py: 0.25, borderRadius: 1.5,
-              background: alpha(COLORS.teal, 0.1),
-              border: `1px solid ${alpha(COLORS.teal, 0.2)}`,
-            }}>
-              <Box sx={{
-                width: 5, height: 5, borderRadius: '50%', background: COLORS.teal,
-                animation: 'livePulse 1.2s ease-in-out infinite',
-                '@keyframes livePulse': { '0%,100%': { opacity: 1 }, '50%': { opacity: 0.3 } },
-              }} />
-              <Typography sx={{
-                fontSize: '0.62rem',
-                fontFamily: '"DM Mono", monospace',
-                color: COLORS.teal,
-              }}>
+            <Box
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 0.4,
+                px: 1,
+                py: 0.25,
+                borderRadius: 1.5,
+                background: alpha(COLORS.teal, 0.1),
+                border: `1px solid ${alpha(COLORS.teal, 0.2)}`,
+              }}
+            >
+              <Box
+                sx={{
+                  width: 5,
+                  height: 5,
+                  borderRadius: '50%',
+                  background: COLORS.teal,
+                  animation: 'livePulse 1.2s ease-in-out infinite',
+                  '@keyframes livePulse': { '0%,100%': { opacity: 1 }, '50%': { opacity: 0.3 } },
+                }}
+              />
+              <Typography
+                sx={{
+                  fontSize: '0.62rem',
+                  fontFamily: '"DM Mono", monospace',
+                  color: COLORS.teal,
+                }}
+              >
                 LIVE
               </Typography>
             </Box>
@@ -114,13 +133,20 @@ const DocumentList = () => {
             size="small"
             onClick={refetch}
             disabled={isFetching}
-            sx={{ width: 26, height: 26, color: COLORS.dimText, '&:hover': { color: COLORS.brightText } }}
+            sx={{
+              width: 26,
+              height: 26,
+              color: COLORS.dimText,
+              '&:hover': { color: COLORS.brightText },
+            }}
           >
-            <RefreshRoundedIcon sx={{
-              fontSize: 15,
-              animation: isFetching ? 'spin 1s linear infinite' : 'none',
-              '@keyframes spin': { to: { transform: 'rotate(360deg)' } },
-            }} />
+            <RefreshRoundedIcon
+              sx={{
+                fontSize: 15,
+                animation: isFetching ? 'spin 1s linear infinite' : 'none',
+                '@keyframes spin': { to: { transform: 'rotate(360deg)' } },
+              }}
+            />
           </IconButton>
         </Tooltip>
       </Box>
@@ -157,18 +183,6 @@ const DocumentList = () => {
 
 export default DocumentList;
 
-
-
-
-
-
-
-
-
-
-
-
-
 // components/documents/DocumentList.jsx
 //
 // Orchestrates the document list for the active session.
@@ -185,4 +199,3 @@ export default DocumentList;
 // ── DocumentRow responsibilities ─────────────────────────────────────────
 //   • Rendering a single document card (icon, name, status, meta, actions)
 //   • Calling onOpen / onDelete callbacks — zero async logic inside
-

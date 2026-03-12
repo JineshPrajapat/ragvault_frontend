@@ -18,24 +18,29 @@ const ChatWindow = () => {
   const [docPanelOpen, setDocPanelOpen] = useState(false);
 
   const { hasAnyDocs, hasIndexed, processingDocs, isLoading: docsLoading } = useDocuments();
-  const { messages, isSending, isLoading: chatLoading, hasMore,
-    isInitialized, sendMessage, loadMoreMessages,
+  const {
+    messages,
+    isSending,
+    isLoading: chatLoading,
+    hasMore,
+    isInitialized,
+    sendMessage,
+    loadMoreMessages,
   } = useChatSession(sessionId);
 
-  if (!sessionId) 
-    return null;
+  if (!sessionId) return null;
 
   const showDocLoading = docsLoading;
   const showGate = !docsLoading && !hasAnyDocs;
-  const showProcessing = !docsLoading && hasAnyDocs && processingDocs.length > 0;;
+  const showProcessing = !docsLoading && hasAnyDocs && processingDocs.length > 0;
   const showChat = !docsLoading && hasIndexed;
 
   return (
     <Box sx={{ flex: 1, display: 'flex', height: '100vh', overflow: 'hidden' }}>
-
       {/* Chat column */}
-      <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', minWidth: 0 }}>
-
+      <Box
+        sx={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', minWidth: 0 }}
+      >
         <ChatHeader
           docPanelOpen={docPanelOpen}
           onToggleDocPanel={() => setDocPanelOpen((p) => !p)}
@@ -43,7 +48,15 @@ const ChatWindow = () => {
 
         {/* Docs loading */}
         {showDocLoading && (
-          <Box sx={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', background: COLORS.inkBlack }}>
+          <Box
+            sx={{
+              flex: 1,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              background: COLORS.inkBlack,
+            }}
+          >
             <CircularProgress size={28} sx={{ color: COLORS.amber }} />
           </Box>
         )}
@@ -67,21 +80,15 @@ const ChatWindow = () => {
               isLoading={chatLoading}
               hasMore={hasMore}
               isInitialized={isInitialized}
-              indexedDocCount={0}           // derived inside MessageList from useDocuments
+              indexedDocCount={0} // derived inside MessageList from useDocuments
               onLoadMore={loadMoreMessages}
             />
-            <ChatInput
-              onSend={sendMessage}
-              isSending={isSending}
-              disabled={!hasIndexed}
-            />
+            <ChatInput onSend={sendMessage} isSending={isSending} disabled={!hasIndexed} />
           </>
         )}
       </Box>
 
-      {docPanelOpen && (
-        <DocumentPanel onClose={() => setDocPanelOpen(false)} />
-      )}
+      {docPanelOpen && <DocumentPanel onClose={() => setDocPanelOpen(false)} />}
     </Box>
   );
 };

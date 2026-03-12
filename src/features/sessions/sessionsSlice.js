@@ -23,7 +23,8 @@ const sessionsSlice = createSlice({
   },
 });
 
-export const { setActiveSession, setRenamingSession, setDeletingSession, clearDeletingSession } = sessionsSlice.actions;
+export const { setActiveSession, setRenamingSession, setDeletingSession, clearDeletingSession } =
+  sessionsSlice.actions;
 
 export const selectActiveSessionId = (state) => state.sessions.activeSessionId;
 export const selectRenamingSessionId = (state) => state.sessions.renamingSessionId;

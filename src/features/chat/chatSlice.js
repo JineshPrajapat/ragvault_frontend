@@ -15,17 +15,16 @@
 // The hook `useChatSession` hard-resets a bucket before fetching so stale
 // messages never bleed through on re-visit.
 
-
 import { createSlice } from '@reduxjs/toolkit';
 
 const EMPTY_SESSION = () => ({
-  messages:    [],
-  isSending:   false,
-  isLoading:   false,
-  hasMore:     true,
-  offset:      0,
+  messages: [],
+  isSending: false,
+  isLoading: false,
+  hasMore: true,
+  offset: 0,
   initialized: false,
-  error:       null,
+  error: null,
 });
 
 const chatSlice = createSlice({
@@ -50,15 +49,15 @@ const chatSlice = createSlice({
 
       if (offset === 0) {
         // First page: authoritative replace — wipes any old data
-        bucket.messages     = messages;
-        bucket.offset       = messages.length;
-        bucket.initialized  = true;
+        bucket.messages = messages;
+        bucket.offset = messages.length;
+        bucket.initialized = true;
       } else {
         // Subsequent page: prepend older messages
         bucket.messages = [...messages, ...bucket.messages];
-        bucket.offset   = bucket.messages.length;
+        bucket.offset = bucket.messages.length;
       }
-      bucket.hasMore  = hasMore;
+      bucket.hasMore = hasMore;
       bucket.isLoading = false;
     },
 
@@ -91,21 +90,19 @@ const chatSlice = createSlice({
     // ── Granular loading/sending flags ────────────────────────────────────
     setSessionLoading(state, action) {
       const { sessionId, value } = action.payload;
-      if (state.sessionStates[sessionId])
-        state.sessionStates[sessionId].isLoading = value;
+      if (state.sessionStates[sessionId]) state.sessionStates[sessionId].isLoading = value;
     },
 
     setSessionSending(state, action) {
       const { sessionId, value } = action.payload;
-      if (state.sessionStates[sessionId])
-        state.sessionStates[sessionId].isSending = value;
+      if (state.sessionStates[sessionId]) state.sessionStates[sessionId].isSending = value;
     },
 
     setSessionError(state, action) {
       const { sessionId, error } = action.payload;
       const bucket = state.sessionStates[sessionId];
       if (bucket) {
-        bucket.error     = error;
+        bucket.error = error;
         bucket.isLoading = false;
         bucket.isSending = false;
       }
@@ -113,8 +110,7 @@ const chatSlice = createSlice({
 
     clearSessionError(state, action) {
       const { sessionId } = action.payload;
-      if (state.sessionStates[sessionId])
-        state.sessionStates[sessionId].error = null;
+      if (state.sessionStates[sessionId]) state.sessionStates[sessionId].error = null;
     },
 
     // ── Called when a session is deleted from the sidebar ─────────────────

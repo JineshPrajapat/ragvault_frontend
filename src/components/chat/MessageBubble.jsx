@@ -1,7 +1,5 @@
 import { useState } from 'react';
-import {
-  Box, Typography, Chip, Collapse, Button, alpha, Paper,
-} from '@mui/material';
+import { Box, Typography, Chip, Collapse, Button, alpha, Paper } from '@mui/material';
 import SmartToyRoundedIcon from '@mui/icons-material/SmartToyRounded';
 import PersonRoundedIcon from '@mui/icons-material/PersonRounded';
 import ExpandMoreRoundedIcon from '@mui/icons-material/ExpandMoreRounded';
@@ -38,15 +36,19 @@ const MessageBubble = ({ message, isOptimistic = false }) => {
       {/* Avatar */}
       <Box
         sx={{
-          width: 32, height: 32,
+          width: 32,
+          height: 32,
           borderRadius: isUser ? '50%' : 2,
           background: isError
             ? `linear-gradient(135deg, ${COLORS.errorDim}, ${alpha(COLORS.error, 0.5)})`
             : isUser
               ? `linear-gradient(135deg, ${COLORS.teal}, ${COLORS.tealDim})`
               : `linear-gradient(135deg, ${COLORS.amber}, ${COLORS.amberDim})`,
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          flexShrink: 0, mt: 0.5,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          flexShrink: 0,
+          mt: 0.5,
           boxShadow: isError
             ? `0 2px 10px ${alpha(COLORS.error, 0.3)}`
             : isUser
@@ -54,12 +56,13 @@ const MessageBubble = ({ message, isOptimistic = false }) => {
               : `0 2px 10px ${alpha(COLORS.amber, 0.35)}`,
         }}
       >
-        {isError
-          ? <ErrorOutlineRoundedIcon sx={{ fontSize: 17, color: '#fff' }} />
-          : isUser
-            ? <PersonRoundedIcon sx={{ fontSize: 18, color: '#fff' }} />
-            : <SmartToyRoundedIcon sx={{ fontSize: 18, color: '#000' }} />
-        }
+        {isError ? (
+          <ErrorOutlineRoundedIcon sx={{ fontSize: 17, color: '#fff' }} />
+        ) : isUser ? (
+          <PersonRoundedIcon sx={{ fontSize: 18, color: '#fff' }} />
+        ) : (
+          <SmartToyRoundedIcon sx={{ fontSize: 18, color: '#000' }} />
+        )}
       </Box>
 
       {/* Bubble */}
@@ -67,15 +70,20 @@ const MessageBubble = ({ message, isOptimistic = false }) => {
         <Box
           sx={{
             borderRadius: isUser ? '16px 4px 16px 16px' : '4px 16px 16px 16px',
-            px: 2, py: 1.5,
+            px: 2,
+            py: 1.5,
             background: isError
               ? alpha(COLORS.error, 0.06)
               : isUser
                 ? `linear-gradient(135deg, ${alpha(COLORS.teal, 0.18)}, ${alpha(COLORS.teal, 0.08)})`
                 : COLORS.panelBlue,
-            border: `1px solid ${isError ? alpha(COLORS.error, 0.2) :
-                isUser ? alpha(COLORS.teal, 0.2) : COLORS.borderLine
-              }`,
+            border: `1px solid ${
+              isError
+                ? alpha(COLORS.error, 0.2)
+                : isUser
+                  ? alpha(COLORS.teal, 0.2)
+                  : COLORS.borderLine
+            }`,
           }}
         >
           <ContentRenderer content={content} />
@@ -114,13 +122,18 @@ const TextContent = ({ text }) => (
   <Typography
     variant="body2"
     sx={{
-      color: COLORS.bodyText, lineHeight: 1.7,
-      whiteSpace: 'pre-wrap', wordBreak: 'break-word',
+      color: COLORS.bodyText,
+      lineHeight: 1.7,
+      whiteSpace: 'pre-wrap',
+      wordBreak: 'break-word',
       '& code': {
         fontFamily: '"DM Mono", monospace',
         background: alpha(COLORS.amber, 0.1),
         color: COLORS.amber,
-        px: '4px', py: '1px', borderRadius: 1, fontSize: '0.82em',
+        px: '4px',
+        py: '1px',
+        borderRadius: 1,
+        fontSize: '0.82em',
       },
     }}
     dangerouslySetInnerHTML={{ __html: formatTextContent(text || '') }}
@@ -129,53 +142,57 @@ const TextContent = ({ text }) => (
 
 const MarkDownContent = ({ text }) => (
   <Box
-      sx={{
-        color: COLORS.bodyText,
-        lineHeight: 1.7,
-        wordBreak: 'break-word',
-        // Existing code styling
-        '& code': {
-          fontFamily: '"DM Mono", monospace',
-          background: alpha(COLORS.amber, 0.1),
-          color: COLORS.amber,
-          px: '4px',
-          py: '1px',
-          borderRadius: 1,
-          fontSize: '0.82em',
-        },
-        // Table styling (Essential for RAG)
-        '& table': {
-          width: '100%',
-          borderCollapse: 'collapse',
-          my: 2,
-          border: `1px solid ${alpha(COLORS.bodyText, 0.2)}`,
-        },
-        '& th, & td': {
-          border: `1px solid ${alpha(COLORS.bodyText, 0.2)}`,
-          p: 1,
-          textAlign: 'left',
-        },
-        '& th': {
-          background: alpha(COLORS.bodyText, 0.05),
-        },
+    sx={{
+      color: COLORS.bodyText,
+      lineHeight: 1.7,
+      wordBreak: 'break-word',
+      // Existing code styling
+      '& code': {
+        fontFamily: '"DM Mono", monospace',
+        background: alpha(COLORS.amber, 0.1),
+        color: COLORS.amber,
+        px: '4px',
+        py: '1px',
+        borderRadius: 1,
+        fontSize: '0.82em',
+      },
+      // Table styling (Essential for RAG)
+      '& table': {
+        width: '100%',
+        borderCollapse: 'collapse',
+        my: 2,
+        border: `1px solid ${alpha(COLORS.bodyText, 0.2)}`,
+      },
+      '& th, & td': {
+        border: `1px solid ${alpha(COLORS.bodyText, 0.2)}`,
+        p: 1,
+        textAlign: 'left',
+      },
+      '& th': {
+        background: alpha(COLORS.bodyText, 0.05),
+      },
+    }}
+  >
+    <ReactMarkdown
+      remarkPlugins={[remarkGfm]}
+      components={{
+        p: ({ node, ...props }) => <Typography variant="body2" {...props} sx={{ mb: 1 }} />,
+        h3: ({ node, ...props }) => (
+          <Typography variant="subtitle1" {...props} sx={{ fontWeight: 'bold', mt: 2 }} />
+        ),
+        code: ({ node, inline, ...props }) => <code {...props} />,
       }}
     >
-      <ReactMarkdown 
-        remarkPlugins={[remarkGfm]}
-        components={{
-          p: ({ node, ...props }) => <Typography variant="body2" {...props} sx={{ mb: 1 }} />,
-          h3: ({ node, ...props }) => <Typography variant="subtitle1" {...props} sx={{ fontWeight: 'bold', mt: 2 }} />,
-          code: ({ node, inline, ...props }) => <code {...props} />,
-        }}
-      >
-        {text || ''}
-      </ReactMarkdown>
-    </Box>
+      {text || ''}
+    </ReactMarkdown>
+  </Box>
 );
 
 const formatTextContent = (text) =>
   text
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
     .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\n/g, '<br/>');
@@ -191,16 +208,23 @@ const StructuredContent = ({ content }) => {
           <Button
             size="small"
             startIcon={<ArticleOutlinedIcon sx={{ fontSize: 14 }} />}
-            endIcon={sourcesOpen
-              ? <ExpandLessRoundedIcon sx={{ fontSize: 14 }} />
-              : <ExpandMoreRoundedIcon sx={{ fontSize: 14 }} />
+            endIcon={
+              sourcesOpen ? (
+                <ExpandLessRoundedIcon sx={{ fontSize: 14 }} />
+              ) : (
+                <ExpandMoreRoundedIcon sx={{ fontSize: 14 }} />
+              )
             }
             onClick={() => setSourcesOpen((p) => !p)}
             sx={{
-              color: COLORS.amber, fontSize: '0.72rem', fontFamily: '"DM Mono", monospace',
+              color: COLORS.amber,
+              fontSize: '0.72rem',
+              fontFamily: '"DM Mono", monospace',
               background: alpha(COLORS.amber, 0.06),
               border: `1px solid ${alpha(COLORS.amber, 0.15)}`,
-              borderRadius: 1.5, px: 1.2, py: 0.4,
+              borderRadius: 1.5,
+              px: 1.2,
+              py: 0.4,
               '&:hover': { background: alpha(COLORS.amber, 0.12) },
             }}
           >
@@ -209,15 +233,24 @@ const StructuredContent = ({ content }) => {
           <Collapse in={sourcesOpen}>
             <Box sx={{ mt: 1, display: 'flex', flexDirection: 'column', gap: 0.75 }}>
               {content.sources.map((src, i) => (
-                <Paper key={i} sx={{
-                  p: 1.25, borderRadius: 1.5,
-                  background: alpha(COLORS.deepSlate, 0.8),
-                  border: `1px solid ${COLORS.borderLine}`,
-                }}>
-                  <Typography variant="caption" sx={{
-                    color: COLORS.amber, fontFamily: '"DM Mono", monospace',
-                    display: 'block', mb: 0.3,
-                  }}>
+                <Paper
+                  key={i}
+                  sx={{
+                    p: 1.25,
+                    borderRadius: 1.5,
+                    background: alpha(COLORS.deepSlate, 0.8),
+                    border: `1px solid ${COLORS.borderLine}`,
+                  }}
+                >
+                  <Typography
+                    variant="caption"
+                    sx={{
+                      color: COLORS.amber,
+                      fontFamily: '"DM Mono", monospace',
+                      display: 'block',
+                      mb: 0.3,
+                    }}
+                  >
                     [{i + 1}] {src.filename || src.source || `Source ${i + 1}`}
                     {src.page && ` · Page ${src.page}`}
                   </Typography>
@@ -249,7 +282,6 @@ const StructuredContent = ({ content }) => {
 //   "TypeError: Failed to fetch"                     ← network error
 const ErrorContent = ({ message, statusCode }) => (
   <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.75 }}>
-
     {/* Header: "Error" chip + optional HTTP status code */}
     {/* <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
       <Chip
@@ -281,13 +313,16 @@ const ErrorContent = ({ message, statusCode }) => (
     </Box> */}
 
     {/* Dynamic message from the backend — full text, wraps naturally */}
-    <Typography variant="body2" sx={{
-      color: alpha(COLORS.error, 0.85),
-      fontSize: '0.845rem',
-      lineHeight: 1.65,
-      wordBreak: 'break-word',
-      whiteSpace: 'pre-wrap',
-    }}>
+    <Typography
+      variant="body2"
+      sx={{
+        color: alpha(COLORS.error, 0.85),
+        fontSize: '0.845rem',
+        lineHeight: 1.65,
+        wordBreak: 'break-word',
+        whiteSpace: 'pre-wrap',
+      }}
+    >
       {message || 'An unexpected error occurred.'}
     </Typography>
   </Box>

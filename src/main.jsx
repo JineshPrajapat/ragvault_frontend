@@ -1,8 +1,8 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
 import { ThemeProvider, CssBaseline } from '@mui/material';
 import { Provider } from 'react-redux';
-import App from './App.jsx'
+import App from './App.jsx';
 import theme from './theme';
 import store from './app/store';
 import NotificationToast from './components/common/NotificationToast';
@@ -19,4 +19,4 @@ createRoot(document.getElementById('root')).render(
       </ThemeProvider>
     </Provider>
   </StrictMode>,
-)
+);
